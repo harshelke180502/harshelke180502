@@ -1,51 +1,104 @@
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b27,100:7aa2f7&height=170&section=header&text=Harsh%20Shelke&fontColor=c0caf5&fontSize=46&fontAlignY=34&desc=ML%20Research%20Engineer%20%40%20Gmango%20AI%20Health&descSize=18&descAlignY=56" width="100%" alt="Harsh Shelke banner" />
+
 <div align="center">
-  <img src="assets/profile.png" width="160" alt="Harsh Shelke" />
+  <img src="assets/profile.png" width="140" alt="Harsh Shelke" />
 
-# Harsh Shelke
+<a href="https://github.com/harshelke180502">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&pause=1200&color=7AA2F7&center=true&vCenter=true&width=640&lines=Realtime+speech-to-speech+AI+in+production;LLM+evaluation%3A+gold+cases%2C+LLM-as-judge%2C+memory+lift;Latency+research%3A+p50+%2F+p95+%2F+p99%2C+not+averages;58+merged+PRs+across+5+Gmango+repos" alt="Typing summary" />
+</a>
 
-**ML Research Engineer @ Gmango AI Health**  
-Realtime AI · LLM Systems · Evaluation · ML Engineering
 📍 Bellevue, WA
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/harsh-shelke)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hpshelke2002@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/harshelke180502)
+<img src="https://komarev.com/ghpvc/?username=harshelke180502&color=7aa2f7&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile views" />
 
 </div>
 
 ---
 
-<br/>
-
 ## Overview
 
-**Who I am.** ML research engineer focused on low-latency voice (WebSocket STT/TTS, semantic VAD) and measurable LLM systems (Langfuse, OpenTelemetry, Python).
+**Who I am.** ML research engineer at [Gmango AI Health](https://github.com/gmango-ai), building Aiko, an AI doctor that runs voice consultations. I work on low-latency speech-to-speech systems (WebRTC, OpenAI Realtime, semantic VAD) and on making LLM behavior measurable: eval harnesses, LLM-as-judge scoring, and stage-level latency telemetry.
 
-**Building now.** Working on production AI and realtime voice systems, with a focus on performance, evaluation, observability, and reliability.
-
-### Focus Areas
+**How I work.** Measure first, then fix. Percentiles instead of averages, fixed recordings instead of fresh conversations, and a regression test for every production failure.
 
 | Vector | What I work with | Why it matters |
 | :--- | :--- | :--- |
-| **Realtime AI** | STT/TTS · WebSockets · Semantic VAD · Audio Systems | Building responsive and reliable voice experiences |
-| **AI Evaluation** | Python · Observability · Replay Testing · p50/p95/p99 | Making AI behavior measurable and reproducible |
+| **Realtime AI** | WebRTC · aiortc · OpenAI Realtime · STT/TTS · Semantic VAD · Opus | Voice that answers fast and does not stutter |
+| **AI Evaluation** | Gold cases · LLM-as-judge · Deterministic scorers · Replay tests | AI behavior that is measurable and reproducible |
+| **Observability** | Langfuse · PostHog · OpenTelemetry · p50/p95/p99 | Knowing where the latency and failures actually are |
 | **LLM Research** | PyTorch · Transformers · LoRA / PEFT · RAG | Evaluating and improving model behavior |
+
 ---
 
-<br/>
+## Impact @ Gmango AI Health
 
-## Key Impact @ Gmango AI Health
+**ML Research Engineer · Jul 2026 – Present** · AI backend (Python/FastAPI), eval platform (Spring Boot/React), core API (Java), mobile app (Flutter)
 
-**ML Research Engineer · Jul 2026 – Present**
+<div align="center">
+  <img src="assets/gmango-impact.svg" alt="Gmango AI Health merged pull requests by repository" width="820" />
+</div>
 
-- Built stage-level latency instrumentation and percentile-based analysis to identify bottlenecks in realtime AI systems.
-- Created a repeatable recording-based evaluation workflow to compare system behavior across changes and reproduce issues consistently.
-- Improved realtime voice reliability through work on audio buffering, pause detection, and adaptive audio behavior.
-- Investigated production AI failures, added regression coverage, and turned recurring issues into repeatable tests.
-- Worked across AI evaluation, observability, debugging, and performance to make production systems more reliable.
+The card above refreshes daily from my merged pull requests. The repos are private, so the work is summarized below by theme.
+
+### 🎙️ Realtime speech-to-speech relay
+
+- **Built the server-side realtime voice relay** that puts Aiko's consultations on OpenAI Realtime over WebRTC, shipped alongside the existing consult path so nothing was removed. The clinical prompt stays on the server instead of the phone.
+- **Moved triage, the body map, and the visit report inside the relay**, so they run per turn during the call and the report arrives before the visit closes.
+- **Added visit resume** with conversation history, medicines, and photos, plus reconnect handling, across the AI backend, Java API, and Flutter app.
+- **Routed the mobile app's realtime consults through the relay** (+3.7k / −1.8k lines) and fixed four call-connect failures: out-of-minutes shown as a dropped call, a 5-retry loop on first connect, a broken report after a failed offer, and a retry budget leaking between visits.
+
+### ⏱️ Latency research and telemetry
+
+- **Instrumented every pipeline stage with stopwatches** (speech end → LLM → TTS → first audio → transport) and built a collector that reports **p50/p95/p99/max** as Langfuse spans per turn.
+- **Answered "is patient wait ~1 s or ~2.9 s?" with data.** Backend first audio was p50 ~1.27 s / p95 ~3.08 s, and patient-felt latency p50 ~2.47 s. Found and fixed a timing bug that had made the old stage breakdown misleading.
+- **Built a fixed-recording replay harness** (LangWatch Scenario) so latency changes compare run to run, and benchmarked our stage timings against Twilio's latency guide and six other industry sources.
+- **Shipped client network telemetry** to PostHog for WebRTC and WebSocket calls: RTT p50/p95, jitter, packet loss, network switches, and latency bands (realtime ideal ≤ 800 ms).
+- **Benchmarked STT / LLM / TTS stacks** per turn and per session (Deepgram, GPT-4o-mini, Claude Haiku, ElevenLabs, OpenAI TTS) and showed the TTS vendor choice dominated session cost.
+
+### 🔊 Voice quality and reliability
+
+- **Root-caused Aiko's "choppy voice" on iOS.** It wasn't the network (0.0% packet loss, RTT 27–75 ms). The two causes were a silence watchdog timing from the previous turn and the app rewriting the live audio session twice per turn. Fixed both and added per-window jitter-buffer telemetry.
+- **Built adaptive-bitrate TTS end to end**: when the phone reports a bad connection, the next reply is spoken at a smaller size. Verified live on degraded cellular and added 21 tests.
+- **Added semantic-VAD speech-to-text** and Realtime-as-TTS for the modular pipeline.
+- **Fixed Indonesian Aiko sounding American** by making the TTS language-aware end to end.
+
+### 🧪 Aiko Playground: the realtime eval platform
+
+- **Built Aiko Playground from the first commit** (Spring Boot 3.5, Postgres/Flyway, React 19). Developers run a realtime visit against a scripted gold-case patient and get it scored by an LLM judge against weighted `must_ask` / `critical` / `close` rubrics, with every check linked to the Aiko line it quotes.
+- **Moved the WebRTC peer from a headless server into the browser.** This enabled live Aiko audio, mic input, and streaming transcripts, and replaced a fixed 6 s quiet-window wait per turn with event-driven turn completion.
+- **Designed the memory eval**: a 5-step clean-slate pipeline (wipe → seed → live consult with memory inspector → snapshot and score → wipe), a deterministic scorer plus an optional LLM judge, and **Memory Lift = Score(On) − Score(Off)**.
+- **Isolated evals from real patient memory** so staging runs never read or write a phone user's history.
+- **Cut the pre-push test gate from 1018 s to 93 s (~11× faster)** with one shared embedded Postgres and parallel lanes, without dropping coverage (167 tests).
+
+### 🧠 Patient memory in realtime consults
+
+- **Brought structured profile memory into realtime visits** with mid-call extraction, guarded writes, identity checks that revoke memory on a mismatch, and live session refresh. Realtime and modular consults now share one memory layer.
+- **Built the live memory trace** that lets evaluators see, per turn, which facts were extracted, accepted, rejected, or written.
+
+### 🛠️ Engineering practice
+
+- Wrote agent verification skills for the AI backend and Playground, plus a shared skill that verifies over HTTP with real-LLM scoring, so changes are proven on a running server.
+- Added local git hooks and CI guardrails to the Playground. I keep system specs in sync with code and document every non-trivial decision in the pull request.
+
 ---
 
-<br/>
+## Research & Writing
+
+| Topic | What it covers |
+| :--- | :--- |
+| **Realtime multi-agent eval: system design** | Routing metrics (tool-selection F1, Exact-Call Pass@1, false-trigger rate) and response metrics (clinical rubric, critical pass rate, triage recall, report faithfulness, Memory Lift) for a speech-to-speech AI doctor |
+| **Memory eval: system design and scoring** | Clean-slate pipeline, deterministic vs. LLM-as-judge scoring split, guard and identity-revocation checks |
+| **Voice AI metrics taxonomy** | Client, modular (WebSocket), and realtime (WebRTC) telemetry: what to measure, where, and why |
+| **Latency vs. industry benchmarks** | Our stage timings against Twilio's latency guide and six 2026 industry sources, plus an STT model comparison |
+| [**Allocation Harms in LLMs**](https://github.com/harshelke180502/Allocation-Harms-in-LLMs) | LoRA on Llama-2 and Phi-3. **+0.12** demographic parity and **25%** better cross-group fairness (RABBI) across **7** groups |
+| [**YouTube Misinformation Analysis**](https://github.com/harshelke180502/Misinformation-Analysis) | Multilingual RU/UA/EN topic modeling over **5.9M+** comments, tracking **10** evolving narratives |
+
+<sub>The first four are internal Gmango design docs. I can share them on request where possible.</sub>
+
+---
 
 ## Education
 
@@ -56,72 +109,74 @@ Realtime AI · LLM Systems · Evaluation · ML Engineering
 
 ---
 
-<br/>
-
 ## Featured Projects
 
 | Project | Stack | Impact |
 | :--- | :--- | :--- |
 | [**Travel-Safe**](https://github.com/harshelke180502/Travel-Safe) | Python · MCP · Anthropic Claude · FastAPI · React · Pydantic | Chicago travel-safety agent with **5** safety and transit tools; risk scoring over **3** live sources (crime, CTA, incidents) |
-| [**M&A Intelligence Platform**](https://github.com/harshelke180502/ma-intelligence-platform) | Python · GPT-4o-mini · FastAPI · React · PostgreSQL · Vercel · Render | **7-stage** deal-sourcing pipeline; fine-tuned GPT-4o-mini on **100** labeled profiles to score **4,400+** acquisition targets 0–100% |
-| [**LLM Allocation Harms**](https://github.com/harshelke180502/Allocation-Harms-in-LLMs) | Python · PyTorch · Transformers · PEFT/LoRA | LoRA on Llama-2 and Phi-3; **+0.12** demographic parity; **25%** better cross-group fairness (RABBI) across **7** demographic groups |
-| [**Prompt2Pixel**](https://github.com/harshelke180502/Prompt2Pixel) | Python · FastAPI · HF Inference · SDXL · Ollama · Jinja2 | Multi-size / multi-image generation; local **gemma3:1b** prompt enhancement and validation before SDXL |
-| [**Misinformation Detection**](https://github.com/harshelke180502/Misinformation-Analysis) | BERTopic · langdetect · Sentence Transformers | Multilingual RU/UA/EN pipeline over **5.9M+** YouTube comments; tracked **10** evolving narratives with cached translation batching |
-| [**SAR Visualization**](https://github.com/harshelke180502/SAR-VISUALIZATION) | React · D3.js · Vite · Tailwind · Python · RDKit | Linked-view SAR explorer for **95** β-carboline antimalarial compounds; **15** scatter pairings plus a Tanimoto heatmap from Morgan fingerprints |
+| [**M&A Intelligence Platform**](https://github.com/harshelke180502/ma-intelligence-platform) | Python · GPT-4o-mini · FastAPI · React · PostgreSQL | **7-stage** deal-sourcing pipeline; fine-tuned GPT-4o-mini on **100** labeled profiles to score **4,400+** acquisition targets |
+| [**Relevant Priors API**](https://github.com/harshelke180502/relevant-priors-ap) | Python · scikit-learn · FastAPI | Predicts which prior radiology studies matter for the current exam with an engineered-feature sklearn ensemble, no LLM calls |
+| [**Agency Match AI**](https://github.com/harshelke180502/Agency_Match-AI) | Claude Sonnet · FastAPI · Next.js · SQLite | Scores **31** curated agencies 0–100 against a plain-English brief, with sub-scores and an explainable boost breakdown |
+| [**Prompt2Pixel**](https://github.com/harshelke180502/Prompt2Pixel) | Python · FastAPI · SDXL · Ollama | Multi-size image generation with local **gemma3:1b** prompt enhancement before SDXL |
+| [**SAR Visualization**](https://github.com/harshelke180502/SAR-VISUALIZATION) | React · D3.js · Python · RDKit | Linked-view SAR explorer for **95** antimalarial compounds with a Tanimoto heatmap from Morgan fingerprints |
 
 ---
-
-<br/>
 
 ## Technical Stack
 
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=python,pytorch,tensorflow,fastapi,java,spring,react,ts,flutter,dart,postgres,dynamodb,aws,docker,githubactions,git&theme=dark&perline=8" alt="Tech stack icons" />
+</div>
+
+<br/>
+
 | Layer | Tools |
 | :--- | :--- |
-| **Languages** | Python · JavaScript · SQL · Java · C/C++ |
-| **ML & LLMs** | PyTorch · TensorFlow · Transformers · LoRA / PEFT · Fine-tuning · Sentence Transformers · XGBoost · TabNet · LangChain |
-| **Realtime AI** | STT · TTS · Semantic VAD · WebSocket Audio · Audio Streaming · Realtime AI |
-| **Systems & Tooling** | FastAPI · Flask · React · Docker · Git · PostgreSQL · FAISS · D3.js · Hugging Face · Observability |
-| **Evaluation & Metrics** | LangWatch replay harnesses · Benchmarking (p50 / p95 / p99) · TTFT / TTFA · Fairness (RABBI, demographic parity) · Precision / Recall · Cost-per-session |
+| **Languages** | Python · Java · TypeScript / JavaScript · Dart · SQL · C/C++ |
+| **ML & LLMs** | PyTorch · TensorFlow · Transformers · LoRA / PEFT · Fine-tuning · Sentence Transformers · XGBoost · LangChain · OpenAI / Anthropic APIs |
+| **Realtime AI** | WebRTC · aiortc · OpenAI Realtime · Deepgram · ElevenLabs · Semantic VAD · Opus / PCM16 audio |
+| **Systems** | FastAPI · Spring Boot · React · Flutter · PostgreSQL · DynamoDB · AWS ECS · Docker · GitHub Actions |
+| **Evaluation & Observability** | LLM-as-judge · Gold-case rubrics · LangWatch replay · Langfuse · PostHog · p50/p95/p99 · TTFT / TTFA · Fairness metrics |
 
 ---
 
-<br/>
+## GitHub Telemetry
 
-## GitHub Analytics
-
-Cards refresh on a daily GitHub Action. Stats and languages are stored in this repo so they keep rendering if a public host is down.
-
-<br/>
-
-### Stats
+<sub>Stats, languages, the Gmango card, and the snake are generated by a daily GitHub Action and stored in this repo, so they keep rendering if a public card host goes down.</sub>
 
 <div align="center">
   <img src="assets/github-stats.svg" alt="GitHub stats" width="460" />
   <img src="assets/github-top-langs.svg" alt="Top languages" width="340" />
 </div>
 
-<br/>
+<div align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=harshelke180502&theme=tokyonight" alt="Profile details" width="100%" />
+</div>
 
-### Streak
+<div align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=harshelke180502&theme=tokyonight" alt="Repos per language" width="32%" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=harshelke180502&theme=tokyonight" alt="Most commit language" width="32%" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=harshelke180502&theme=tokyonight&utcOffset=-8" alt="Productive time" width="32%" />
+</div>
 
 <div align="center">
   <img src="https://streak-stats.demolab.com/?user=harshelke180502&theme=tokyonight&hide_border=true" alt="GitHub streak" />
 </div>
 
-<br/>
-
-### Trophies
-
 <div align="center">
-  <img src="https://github-profile-trophy-orcin-eta.vercel.app/?username=harshelke180502&theme=tokyonight&column=4&margin-w=15&margin-h=15" alt="GitHub trophies" />
+  <img src="https://github-trophies.vercel.app/?username=harshelke180502&theme=tokyonight&column=7&margin-w=12&margin-h=12&no-frame=true" alt="GitHub trophies" />
 </div>
-
-<br/>
-
-### Contributions
 
 <div align="center">
   <img src="https://ghchart.rshah.org/7aa2f7/harshelke180502" alt="GitHub contribution graph" />
+</div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/github-snake.svg" />
+    <img alt="Contribution snake" src="assets/github-snake.svg" />
+  </picture>
 </div>
 
 ---
@@ -129,5 +184,7 @@ Cards refresh on a daily GitHub Action. Stats and languages are stored in this r
 <div align="center">
 
 `hpshelke2002@gmail.com` · [linkedin.com/in/harsh-shelke](https://linkedin.com/in/harsh-shelke) · [github.com/harshelke180502](https://github.com/harshelke180502)
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7aa2f7,100:1a1b27&height=90&section=footer" width="100%" alt="" />
 
 </div>

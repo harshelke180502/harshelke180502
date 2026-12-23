@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="436" viewBox="0 0 820 436" role="img" aria-label="Gmango AI Health impact">
+<style>.t{font:600 20px 'Segoe UI',Ubuntu,sans-serif;fill:#70a5fd}.s{font:400 13px 'Segoe UI',Ubuntu,sans-serif;fill:#a9b1d6}.k{font:700 26px 'Segoe UI',Ubuntu,sans-serif;fill:#38bdae}.r{font:600 14px 'Segoe UI',Ubuntu,sans-serif;fill:#c0caf5}.n{font:600 13px 'Segoe UI',Ubuntu,sans-serif;fill:#bb9af7}.f{font:400 11px 'Segoe UI',Ubuntu,sans-serif;fill:#565f89}</style>
+<rect width="820" height="436" rx="10" fill="#1a1b27"/>
+<text x="28" y="40" class="t">Gmango AI Health · production work</text>
+<text x="28" y="62" class="s">Merged pull requests across the AI backend, eval platform, mobile app and core API</text>
+<text x="28" y="112" class="k">58</text>
+<text x="28" y="134" class="s">PRs merged</text>
+<text x="184" y="112" class="k">5</text>
+<text x="184" y="134" class="s">repos</text>
+<text x="340" y="112" class="k">+90.0k</text>
+<text x="340" y="134" class="s">lines added</text>
+<text x="496" y="112" class="k">-12.1k</text>
+<text x="496" y="134" class="s">lines removed</text>
+<text x="652" y="112" class="k">Jul 2026</text>
+<text x="652" y="134" class="s">shipping since</text>
+<text x="28" y="180" class="r">medKG</text>
+<text x="28" y="196" class="f">AI backend: realtime voice relay, memory, latency telemetry</text>
+<rect x="360" y="168" width="240" height="12" rx="6" fill="#24283b"/>
+<rect x="360" y="168" width="240" height="12" rx="6" fill="#7aa2f7"/>
+<text x="616" y="179" class="n">23 PRs · +32.3k</text>
+<text x="28" y="224" class="r">playground</text>
+<text x="28" y="240" class="f">Eval platform: LLM-as-judge, memory evals, WebRTC</text>
+<rect x="360" y="212" width="240" height="12" rx="6" fill="#24283b"/>
+<rect x="360" y="212" width="177" height="12" rx="6" fill="#7aa2f7"/>
+<text x="616" y="223" class="n">17 PRs · +44.1k</text>
+<text x="28" y="268" class="r">backend</text>
+<text x="28" y="284" class="f">Core API: realtime relay offer and consult data</text>
+<rect x="360" y="256" width="240" height="12" rx="6" fill="#24283b"/>
+<rect x="360" y="256" width="104" height="12" rx="6" fill="#7aa2f7"/>
+<text x="616" y="267" class="n">10 PRs · +3.8k</text>
+<text x="28" y="312" class="r">mobile</text>
+<text x="28" y="328" class="f">Flutter app: voice reliability, network telemetry</text>
+<rect x="360" y="300" width="240" height="12" rx="6" fill="#24283b"/>
+<rect x="360" y="300" width="73" height="12" rx="6" fill="#7aa2f7"/>
+<text x="616" y="311" class="n">7 PRs · +8.3k</text>
+<text x="28" y="356" class="r">shared-skills</text>
+<text x="28" y="372" class="f">Agent skills: verify and real-LLM scoring</text>
+<rect x="360" y="344" width="240" height="12" rx="6" fill="#24283b"/>
+<rect x="360" y="344" width="10" height="12" rx="6" fill="#7aa2f7"/>
+<text x="616" y="355" class="n">1 PR · +1.6k</text>
+<text x="28" y="420" class="f">Auto-refreshed daily from GitHub · updated 2026-12-23</text>
+</svg>

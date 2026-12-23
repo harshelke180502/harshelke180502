@@ -33,8 +33,24 @@ jobs:
           fail_on_error: true
           options: username=harshelke180502&layout=compact&theme=tokyonight&hide_border=true&langs_count=8&count_private=true
 
+      # Reads private gmango-ai PRs, so GH_STATS_TOKEN needs read access to that org.
+      # Without it the script keeps the last committed card.
+      - name: Generate Gmango impact card
+        env:
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+        run: python3 scripts/gmango_impact_card.py
+
+      # https://github.com/Platane/snk
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: harshelke180502
+          outputs: |
+            assets/github-snake.svg
+            assets/github-snake-dark.svg?palette=github-dark
+
       - name: Commit updated cards
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: refresh GitHub profile stats"
-          file_pattern: assets/github-stats.svg assets/github-top-langs.svg
+          file_pattern: assets/github-stats.svg assets/github-top-langs.svg assets/gmango-impact.svg assets/github-snake.svg assets/github-snake-dark.svg
