@@ -95,9 +95,6 @@ The card above refreshes daily from my merged pull requests. The repos are priva
 | **Latency vs. industry benchmarks** | Our stage timings against Twilio's latency guide and six 2026 industry sources, plus an STT model comparison |
 | [**Allocation Harms in LLMs**](https://github.com/harshelke180502/Allocation-Harms-in-LLMs) | LoRA on Llama-2 and Phi-3. **+0.12** demographic parity and **25%** better cross-group fairness (RABBI) across **7** groups |
 | [**YouTube Misinformation Analysis**](https://github.com/harshelke180502/Misinformation-Analysis) | Multilingual RU/UA/EN topic modeling over **5.9M+** comments, tracking **10** evolving narratives |
-
-<sub>The first four are internal Gmango design docs. I can share them on request where possible.</sub>
-
 ---
 
 ## Education
