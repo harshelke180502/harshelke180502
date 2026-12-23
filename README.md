@@ -12,6 +12,7 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/harsh-shelke)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hpshelke2002@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/harshelke180502)
+[![Hashnode](https://img.shields.io/badge/Blog-2962FF?style=for-the-badge&logo=hashnode&logoColor=white)](https://aiko-realtime-eval.hashnode.dev)
 <img src="https://komarev.com/ghpvc/?username=harshelke180502&color=7aa2f7&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile views" />
 
 </div>
@@ -72,6 +73,7 @@ I own and lead Gmango's AI evaluation system, from research and design through t
 **Aiko Playground: the eval platform**
 
 - **Built Aiko Playground from the first commit** (Spring Boot 3.5, Postgres/Flyway, React 19, Google sign-in). A developer runs a realtime visit against a gold-case patient, either typed by hand or played by an LLM patient script. An LLM judge then scores the visit against weighted `must_ask` / `critical` / `close` rubrics, and every check links to the Aiko line it quotes.
+- **Published the method** as a two-part [Hashnode series](https://aiko-realtime-eval.hashnode.dev), covering the cases, the rubrics, all 14 first scores, and the judge's own suspected mistakes.
 - **Multi-model judging.** The developer picks which model judges a visit, so judges can be compared and calibrated.
 - **Moved the WebRTC peer from a headless server into the browser.** This enabled live Aiko audio, mic input, and streaming transcripts, and replaced a fixed 6 s quiet-window wait per turn with event-driven turn completion.
 - **Cut the pre-push test gate from 1018 s to 93 s (~11× faster)** with one shared embedded Postgres and parallel lanes, without dropping coverage (167 tests). Added local git hooks and CI guardrails.
@@ -107,6 +109,15 @@ I own and lead Gmango's AI evaluation system, from research and design through t
 - I keep system specs in sync with code and document every non-trivial decision in the pull request.
 
 ---
+
+## Blogs
+
+A series on the Aiko eval system, published on [Hashnode](https://aiko-realtime-eval.hashnode.dev):
+
+| Post | What it covers |
+| :--- | :--- |
+| [**How I Built an LLM-as-a-Judge Eval System for a Medical Voice Agent**](https://aiko-realtime-eval.hashnode.dev/llm-judge-eval-system-medical-voice-agent) | Part 1, a 17-minute read. Ten synthetic cold-consult cases with guideline-backed rubrics, an AI patient, and a judge that quotes the line behind every verdict. Covers the first 14 scores and where the judge itself went wrong |
+| [**Aiko Eval System Appendix: The Ten Cases and Every Graded Visit**](https://aiko-realtime-eval.hashnode.dev/aiko-eval-system-appendix-ten-cases) | The reference shelf: every patient, every checklist, and all 14 graded visits. Aiko earned **86%** of critical weight, **52%** of must-ask, and **56%** of close |
 
 ## Research & Writing
 
@@ -199,7 +210,7 @@ I own and lead Gmango's AI evaluation system, from research and design through t
 
 <div align="center">
 
-`hpshelke2002@gmail.com` · [linkedin.com/in/harsh-shelke](https://linkedin.com/in/harsh-shelke) · [github.com/harshelke180502](https://github.com/harshelke180502)
+`hpshelke2002@gmail.com` · [linkedin.com/in/harsh-shelke](https://linkedin.com/in/harsh-shelke) · [github.com/harshelke180502](https://github.com/harshelke180502) · [aiko-realtime-eval.hashnode.dev](https://aiko-realtime-eval.hashnode.dev)
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7aa2f7,100:1a1b27&height=90&section=footer" width="100%" alt="" />
 
