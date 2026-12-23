@@ -161,10 +161,6 @@ The card above refreshes daily from my merged pull requests. The repos are priva
 </div>
 
 <div align="center">
-  <img src="https://github-trophies.vercel.app/?username=harshelke180502&theme=tokyonight&column=7&margin-w=12&margin-h=12&no-frame=true" alt="GitHub trophies" />
-</div>
-
-<div align="center">
   <img src="https://ghchart.rshah.org/7aa2f7/harshelke180502" alt="GitHub contribution graph" />
 </div>
 
