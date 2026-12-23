@@ -4,7 +4,7 @@
   <img src="assets/profile.png" width="140" alt="Harsh Shelke" />
 
 <a href="https://github.com/harshelke180502">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&pause=1200&color=7AA2F7&center=true&vCenter=true&width=640&lines=Realtime+speech-to-speech+AI+in+production;LLM+evaluation%3A+gold+cases%2C+LLM-as-judge%2C+memory+lift;Latency+research%3A+p50+%2F+p95+%2F+p99%2C+not+averages;58+merged+PRs+across+5+Gmango+repos" alt="Typing summary" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&pause=1200&color=7AA2F7&center=true&vCenter=true&width=640&lines=Owner+%26+lead%2C+Gmango+AI+eval+system;Realtime+speech-to-speech+AI+in+production;LLM+evaluation%3A+gold+cases%2C+LLM-as-judge%2C+memory+lift;Latency+research%3A+p50+%2F+p95+%2F+p99%2C+not+averages;58+merged+PRs+across+5+Gmango+repos" alt="Typing summary" />
 </a>
 
 📍 Bellevue, WA
@@ -20,7 +20,7 @@
 
 ## Overview
 
-**Who I am.** ML research engineer at [Gmango AI Health](https://github.com/gmango-ai), building Aiko, an AI doctor that runs voice consultations. I work on low-latency speech-to-speech systems (WebRTC, OpenAI Realtime, semantic VAD) and on making LLM behavior measurable: eval harnesses, LLM-as-judge scoring, and stage-level latency telemetry.
+**Who I am.** ML research engineer at [Gmango AI Health](https://github.com/gmango-ai), building Aiko, an AI doctor that runs voice consultations. I own and lead Gmango's AI eval system, and I work on low-latency speech-to-speech systems (WebRTC, OpenAI Realtime, semantic VAD) and on making LLM behavior measurable: eval harnesses, LLM-as-judge scoring, and stage-level latency telemetry.
 
 **How I work.** Measure first, then fix. Percentiles instead of averages, fixed recordings instead of fresh conversations, and a regression test for every production failure.
 
@@ -65,13 +65,36 @@ The card above refreshes daily from my merged pull requests. The repos are priva
 - **Added semantic-VAD speech-to-text** and Realtime-as-TTS for the modular pipeline.
 - **Fixed Indonesian Aiko sounding American** by making the TTS language-aware end to end.
 
-### 🧪 Aiko Playground: the realtime eval platform
+### 🧪 Gmango eval system: owner and lead
 
-- **Built Aiko Playground from the first commit** (Spring Boot 3.5, Postgres/Flyway, React 19). Developers run a realtime visit against a scripted gold-case patient and get it scored by an LLM judge against weighted `must_ask` / `critical` / `close` rubrics, with every check linked to the Aiko line it quotes.
+I own and lead Gmango's AI evaluation system, from research and design through the platform, the staging environment, and the verification tooling. That's 17 merged PRs in the Playground repo, plus the medKG, Java API, and mobile changes the evals depend on.
+
+**Aiko Playground: the eval platform**
+
+- **Built Aiko Playground from the first commit** (Spring Boot 3.5, Postgres/Flyway, React 19, Google sign-in). A developer runs a realtime visit against a gold-case patient, either typed by hand or played by an LLM patient script. An LLM judge then scores the visit against weighted `must_ask` / `critical` / `close` rubrics, and every check links to the Aiko line it quotes.
+- **Multi-model judging.** The developer picks which model judges a visit, so judges can be compared and calibrated.
 - **Moved the WebRTC peer from a headless server into the browser.** This enabled live Aiko audio, mic input, and streaming transcripts, and replaced a fixed 6 s quiet-window wait per turn with event-driven turn completion.
-- **Designed the memory eval**: a 5-step clean-slate pipeline (wipe → seed → live consult with memory inspector → snapshot and score → wipe), a deterministic scorer plus an optional LLM judge, and **Memory Lift = Score(On) − Score(Off)**.
-- **Isolated evals from real patient memory** so staging runs never read or write a phone user's history.
-- **Cut the pre-push test gate from 1018 s to 93 s (~11× faster)** with one shared embedded Postgres and parallel lanes, without dropping coverage (167 tests).
+- **Cut the pre-push test gate from 1018 s to 93 s (~11× faster)** with one shared embedded Postgres and parallel lanes, without dropping coverage (167 tests). Added local git hooks and CI guardrails.
+
+**Injected-memory evals**
+
+- **Designed the memory eval**: a 5-step clean-slate pipeline (wipe → inject a memory block → live consult with a memory inspector → snapshot and score → wipe), with a deterministic scorer, an optional LLM judge, and **Memory Lift = Score(On) − Score(Off)**.
+- **Built memory injection end to end** across Playground, the Java API, and medKG. Each gold case seeds its own profile, artifacts, and prior-visit card into an isolated eval subject, so returning-patient and cold cases start from exactly the context the case defines (+11.2k lines in Playground alone).
+- **Fine-grained memory switches** (skip the prior visit, skip profile memory, skip the care plan) let a cold case keep identity and mid-call extraction while dropping the returning-patient greeting.
+- **Gated wipe, seed, and list APIs** for memory artifacts. They are staging-only and off by default in production, so evals can prove the store was empty before and after a run.
+- **Live memory trace on the call** shows per turn what the extractor proposed, accepted, rejected, and wrote, and the memory inspector displays it.
+- **Isolated evals from real patient memory** so eval runs never read or write a phone user's history, and refused eval subjects on the normal consult and memory APIs.
+
+**Staging Playground**
+
+- **Built the staging memory page and consultation history** (+9.9k lines): review and edit a profile, run the memory review, then the live consult, with transcripts and traces saved before you leave.
+- **Ran the staging flow like the phone does**: memory review first, then the live consult, with consult rows storing the eval extras.
+- **Recovered from mid-visit WebRTC drops** on staging: the browser peer reconnects and the relay resumes the same visit.
+
+**Verification skills (pstack-style)**
+
+- **Wrote the `verify-playground` agent skill** (16 of its 18 commits). It launches Playground, drives it over HTTP with real-LLM scoring, and checks it against a 10-feature map, so an agent proves a change on a running server instead of asking for review.
+- **Published it as a shared team skill** and extended `verify-medkg`: a macOS harness fix, coverage for eval wipe and seed, the owner-artifacts recipe, and feature-map citation refreshes.
 
 ### 🧠 Patient memory in realtime consults
 
@@ -80,8 +103,8 @@ The card above refreshes daily from my merged pull requests. The repos are priva
 
 ### 🛠️ Engineering practice
 
-- Wrote agent verification skills for the AI backend and Playground, plus a shared skill that verifies over HTTP with real-LLM scoring, so changes are proven on a running server.
-- Added local git hooks and CI guardrails to the Playground. I keep system specs in sync with code and document every non-trivial decision in the pull request.
+- Every bug fixed becomes a rule: a regression test, guardrail, or spec line so it cannot grow back.
+- I keep system specs in sync with code and document every non-trivial decision in the pull request.
 
 ---
 
@@ -89,9 +112,9 @@ The card above refreshes daily from my merged pull requests. The repos are priva
 
 | Topic | What it covers |
 | :--- | :--- |
+| **Realtime voice agent eval and diagnostic accuracy** | Three grading layers (deterministic trace checks, LLM rubric judges, clinician review), per-agent metrics for Aiko, tools, triage, body map, memory and the report, and a four-gate tool-call rubric (eligibility → routing → exact arguments → external state). Includes Cohen's κ judge calibration and a crawl → walk → run rollout, building on the TRG survey of real-time voice agent evaluation (arXiv:2609.30798), OpenAI's realtime eval guide, and Hamming's healthcare KPIs |
 | **Realtime multi-agent eval: system design** | Routing metrics (tool-selection F1, Exact-Call Pass@1, false-trigger rate) and response metrics (clinical rubric, critical pass rate, triage recall, report faithfulness, Memory Lift) for a speech-to-speech AI doctor |
-| **Memory eval: system design and scoring** | Clean-slate pipeline, deterministic vs. LLM-as-judge scoring split, guard and identity-revocation checks |
-| **Voice AI metrics taxonomy** | Client, modular (WebSocket), and realtime (WebRTC) telemetry: what to measure, where, and why |
+| **Memory eval: system design and scoring** | Clean-slate pipeline, deterministic vs. LLM-as-judge scoring split, guard and identity-revocation checks || **Voice AI metrics taxonomy** | Client, modular (WebSocket), and realtime (WebRTC) telemetry: what to measure, where, and why |
 | **Latency vs. industry benchmarks** | Our stage timings against Twilio's latency guide and six 2026 industry sources, plus an STT model comparison |
 | [**Allocation Harms in LLMs**](https://github.com/harshelke180502/Allocation-Harms-in-LLMs) | LoRA on Llama-2 and Phi-3. **+0.12** demographic parity and **25%** better cross-group fairness (RABBI) across **7** groups |
 | [**YouTube Misinformation Analysis**](https://github.com/harshelke180502/Misinformation-Analysis) | Multilingual RU/UA/EN topic modeling over **5.9M+** comments, tracking **10** evolving narratives |
