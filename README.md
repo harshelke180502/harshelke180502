@@ -4,7 +4,7 @@
   <img src="assets/profile.png" width="140" alt="Harsh Shelke" />
 
 <a href="https://github.com/harshelke180502">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&pause=1200&color=7AA2F7&center=true&vCenter=true&width=640&lines=Owner+%26+lead%2C+Gmango+AI+eval+system;Realtime+speech-to-speech+AI+in+production;LLM+evaluation%3A+gold+cases%2C+LLM-as-judge%2C+memory+lift;Latency+research%3A+p50+%2F+p95+%2F+p99%2C+not+averages;58+merged+PRs+across+5+Gmango+repos" alt="Typing summary" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&pause=1200&color=7AA2F7&center=true&vCenter=true&width=640&lines=Lead%2C+Gmango+AI+eval+system;Realtime+bidirectional+voice+AI+in+production;LLM+evaluation%3A+gold+cases%2C+LLM-as-judge%2C+memory+lift;Latency+research%3A+p50+%2F+p95+%2F+p99%2C+not+averages" alt="Typing summary" />
 </a>
 
 📍 Bellevue, WA
@@ -21,7 +21,7 @@
 
 ## Overview
 
-**Who I am.** ML research engineer at [Gmango AI Health](https://github.com/gmango-ai), building Aiko, an AI doctor that runs voice consultations. I own and lead Gmango's AI eval system, and I work on low-latency speech-to-speech systems (WebRTC, OpenAI Realtime, semantic VAD) and on making LLM behavior measurable: eval harnesses, LLM-as-judge scoring, and stage-level latency telemetry.
+At [Gmango AI Health](https://github.com/gmango-ai) I build Aiko, an AI doctor that runs voice consultations. I lead Gmango's AI eval system, and I work on low-latency bidirectional voice AI (WebRTC, OpenAI Realtime, semantic VAD) and on making LLM behavior measurable: eval harnesses, LLM-as-judge scoring, and stage-level latency telemetry.
 
 **How I work.** Measure first, then fix. Percentiles instead of averages, fixed recordings instead of fresh conversations, and a regression test for every production failure.
 
@@ -36,15 +36,15 @@
 
 ## Impact @ Gmango AI Health
 
-**ML Research Engineer · Jul 2026 – Present** · AI backend (Python/FastAPI), eval platform (Spring Boot/React), core API (Java), mobile app (Flutter)
+**Jul 2026 – Present** · AI backend (Python/FastAPI), eval platform (Spring Boot/React), core API (Java), mobile app (Flutter)
 
 <div align="center">
   <img src="assets/gmango-impact.svg" alt="Gmango AI Health merged pull requests by repository" width="820" />
 </div>
 
-The card above refreshes daily from my merged pull requests. The repos are private, so the work is summarized below by theme.
+This information refreshes daily from my merged pull requests.
 
-### 🎙️ Realtime speech-to-speech relay
+### 🎙️ Realtime bidirectional voice relay
 
 - **Built the server-side realtime voice relay** that puts Aiko's consultations on OpenAI Realtime over WebRTC, shipped alongside the existing consult path so nothing was removed. The clinical prompt stays on the server instead of the phone.
 - **Moved triage, the body map, and the visit report inside the relay**, so they run per turn during the call and the report arrives before the visit closes.
@@ -66,9 +66,9 @@ The card above refreshes daily from my merged pull requests. The repos are priva
 - **Added semantic-VAD speech-to-text** and Realtime-as-TTS for the modular pipeline.
 - **Fixed Indonesian Aiko sounding American** by making the TTS language-aware end to end.
 
-### 🧪 Gmango eval system: owner and lead
+### 🧪 Gmango eval system: lead
 
-I own and lead Gmango's AI evaluation system, from research and design through the platform, the staging environment, and the verification tooling. That's 17 merged PRs in the Playground repo, plus the medKG, Java API, and mobile changes the evals depend on.
+I lead Gmango's AI evaluation system, from research and design through the platform, the staging environment, and the verification tooling, plus the medKG, Java API, and mobile changes the evals depend on.
 
 **Aiko Playground: the eval platform**
 
@@ -103,11 +103,6 @@ I own and lead Gmango's AI evaluation system, from research and design through t
 - **Brought structured profile memory into realtime visits** with mid-call extraction, guarded writes, identity checks that revoke memory on a mismatch, and live session refresh. Realtime and modular consults now share one memory layer.
 - **Built the live memory trace** that lets evaluators see, per turn, which facts were extracted, accepted, rejected, or written.
 
-### 🛠️ Engineering practice
-
-- Every bug fixed becomes a rule: a regression test, guardrail, or spec line so it cannot grow back.
-- I keep system specs in sync with code and document every non-trivial decision in the pull request.
-
 ---
 
 ## Blogs
@@ -124,7 +119,7 @@ A series on the Aiko eval system, published on [Hashnode](https://aiko-realtime-
 | Topic | What it covers |
 | :--- | :--- |
 | **Realtime voice agent eval and diagnostic accuracy** | Three grading layers (deterministic trace checks, LLM rubric judges, clinician review), per-agent metrics for Aiko, tools, triage, body map, memory and the report, and a four-gate tool-call rubric (eligibility → routing → exact arguments → external state). Includes Cohen's κ judge calibration and a crawl → walk → run rollout, building on the TRG survey of real-time voice agent evaluation (arXiv:2609.30798), OpenAI's realtime eval guide, and Hamming's healthcare KPIs |
-| **Realtime multi-agent eval: system design** | Routing metrics (tool-selection F1, Exact-Call Pass@1, false-trigger rate) and response metrics (clinical rubric, critical pass rate, triage recall, report faithfulness, Memory Lift) for a speech-to-speech AI doctor |
+| **Realtime multi-agent eval: system design** | Routing metrics (tool-selection F1, Exact-Call Pass@1, false-trigger rate) and response metrics (clinical rubric, critical pass rate, triage recall, report faithfulness, Memory Lift) for a bidirectional voice AI doctor |
 | **Memory eval: system design and scoring** | Clean-slate pipeline, deterministic vs. LLM-as-judge scoring split, guard and identity-revocation checks || **Voice AI metrics taxonomy** | Client, modular (WebSocket), and realtime (WebRTC) telemetry: what to measure, where, and why |
 | **Latency vs. industry benchmarks** | Our stage timings against Twilio's latency guide and six 2026 industry sources, plus an STT model comparison |
 | [**Allocation Harms in LLMs**](https://github.com/harshelke180502/Allocation-Harms-in-LLMs) | LoRA on Llama-2 and Phi-3. **+0.12** demographic parity and **25%** better cross-group fairness (RABBI) across **7** groups |
